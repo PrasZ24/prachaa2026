@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Story, for Acha</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fff6e9;--pink:#f7b9c8;--rose:#c2416b;--ink:#4a2733;--paper:#fffdf9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:17px/1.7 Nunito,system-ui,sans-serif}
+h1,h2,#date,.ph span{font-family:Caveat,cursive;line-height:1.15}
+.cover,.end{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:32px 24px}
+.cover{background:var(--pink)}
+h1{font-size:clamp(52px,14vw,96px)}
+#date{position:sticky;top:0;z-index:2;text-align:center;font-size:36px;color:var(--paper);background:var(--rose);padding:8px}
+article{max-width:520px;margin:auto;min-height:90vh;padding:48px 22px;display:flex;flex-direction:column;justify-content:center}
+.strip{background:var(--paper);padding:12px 12px 28px;box-shadow:0 8px 24px #c2416b33;transform:rotate(-1.5deg);display:grid;gap:10px;margin-bottom:28px}
+article:nth-child(even) .strip{transform:rotate(1.5deg)}
+.ph{aspect-ratio:4/5;background:var(--pink);display:grid;place-items:center;text-align:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph span{font-size:28px;padding:12px}
+h2{font-size:40px;color:var(--rose);margin-bottom:8px}
+.end{max-width:560px;margin:auto}
+.end p{margin-top:20px}
+.fade{opacity:0;transition:opacity .9s}
+.fade.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.fade{opacity:1;transition:none}}
+.cover{position:relative;overflow:hidden}
+.cover>*:not(i){position:relative;z-index:1}
+.cover i{position:absolute;font-style:normal;animation:ayun 4s ease-in-out infinite alternate}
+@keyframes ayun{to{transform:translateY(-14px) rotate(12deg)}}
+#mulai{margin:40px 0 12px;border:0;border-radius:99px;padding:16px 26px;background:var(--rose);color:var(--paper);font:700 17px Nunito,sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.cover i{animation:none}}
+</style>
+</head>
+<body>
+<header class="cover">
+  <h1>Our Story</h1>
+  <p>30 October to 31 December 2026<br>for Acha, my sweetheart ♡</p>
+  <button id="mulai">♫ Tap here to play our song</button>
+  <p>then scroll slowly ♡</p>
+</header>
+<main>
+  <div id="date">30 October</div>
+  <div id="story"></div>
+</main>
+<section class="end" data-date="31 December">
+  <h2>We are now. In here.</h2>
+  <p>At the edge of the year. I don’t really make wishes at the end of the year. But this year, I will end it with more and more gratefulness for all the memories with you. I really enjoy every second of it. I have a spirit of life again, and it’s all because of you. Thank you Achaa, my sweetheart. I love you soo soo much…</p>
+  <p>And on this day, I hope we can grow together in the next year. We can be closer and closer until we get married, have a child, a complete family, grow old, and die…</p>
+  <h1>♡</h1>
+</section>
+<audio id="lagu" src="lagu.mp3" loop preload="auto"></audio>
+<button id="tombol" style="position:fixed;right:16px;bottom:16px;z-index:3;border:0;border-radius:99px;padding:12px 18px;background:var(--rose);color:var(--paper);font:700 15px Nunito,sans-serif;cursor:pointer">♫ Play our song</button>
+<script>
+tombol.onclick=()=>{
+  if(lagu.paused) lagu.play().then(()=>tombol.textContent="❚❚ Pause").catch(()=>tombol.textContent="lagu.mp3 belum ada");
+  else{lagu.pause();tombol.textContent="♫ Play our song";}
+};
+mulai.onclick=()=>tombol.click();
+lagu.onplay=()=>mulai.textContent="♫ Our song is playing";
+lagu.onpause=()=>mulai.textContent="♫ Tap here to play our song";
+// bunga dan love di halaman pertama: [ikon, kiri %, atas %, ukuran px]
+[["🌸",6,6,44],["💗",80,8,30],["🌷",14,22,34],["🌸",84,26,26],["💕",5,46,28],["🌺",86,50,38],["🌷",8,72,46],["💖",76,76,34],["🌸",40,90,30],["💗",58,5,22],["🌼",88,90,40],["💕",26,84,22]].forEach(([ik,x,y,u],n)=>{
+  const e=document.createElement("i");e.textContent=ik;e.setAttribute("aria-hidden","true");
+  e.style.cssText=`left:${x}%;top:${y}%;font-size:${u}px;animation-delay:-${n*.6}s`;
+  document.querySelector(".cover").append(e);
+});
+// [tanggal, judul, cerita, [nama file foto]]
+const S=[
+["30 October","First meet!","I’m sorry I didn’t notice you earlier, and I don’t have your photo…",["30okt.jpg"]],
+["2 November","Second meet!!","Still didn’t notice you, but I think it counts as our first photo together?",["02nov.jpg"]],
+["4 November","Jogja!","I still didn’t know you, but I have your picture with your friends in my gallery.",["04nov-1.jpg","04nov-2.jpg"]],
+["5 November","First interaction!","I’m still happy and grateful you started talking to me first. Cause it is the beginning of everything…",["05nov-1.jpg","05nov-2.jpg"]],
+["6 November","Bad day…","Cause we didn’t win. But is it our first date? With our friends, but I’m happy I could hang out with you that night (sadly with no interaction).",["06nov.jpg"]],
+["7 November","Start texting!","With all my courage I reached out to you on Instagram, and I’m grateful you welcomed me.",["07nov.jpg"]],
+["17 November","First meet in person!","That day ended with something bad. But it made us closer!",["17nov.jpg"]],
+["20 November","Firstttt date at Gacoan","I was really nervous, and my bad for choosing Gacoan for our first date hwaa.",["20nov.jpg"]],
+["27 November","Confession day","And our first photobooth, I guess?! I’m grateful you agreed to be my girlfriend that day. Thank you, my lovee.",["27nov.jpg"]],
+["1 December","Third date","Cause we couldn’t hold the missing any longer. I was happy that day, cause I could hear all your stories.",["01des.jpg"]],
+["8 December","First time holding hands!!","That day I was a little bit angry, but everything was okay! And it made us closerr. I still miss your hand, by the way.",["08des-1.jpg","08des-2.jpg"]],
+["12 December","Malam minggu!","Our second photobooth, here in Sumarecon. And it was so close when we poseee.",["12des.jpg"]],
+["13 December","First kiss…","WE went to Sumarecon again, walked around, and ended it with kissingggg. Your lips are so sooo sweet.",["13des.jpg"]],
+["14 December","Study date!","We made a lot of progress on our tasks, while holding hands the whole time. You also met my mother for the first time.",["14des.jpg"]],
+["17 December","Tekun timee!","The thai tea is sooo sweet. But not as sweet as yourss.",["17des.jpg"]],
+["19 December","Another bad day!","I was still shocked you wanted a break from our relationship. But it’s okey! Again and again, it makes us closerr.",["19des.jpg"]],
+["23 December","Gacoan again!","We met again at Gacoan, and had a little night ride.",["23des.jpg"]],
+["27 December","Our first Sweet Box!","It’s so sweet in there, like your lips and your love. We did so many things, including the “bad things, but we like it”. And two photobooths hwaaa.",["27des-1.jpg","27des-2.jpg"]],
+["29 December","We go to Braga!","Another photobooth, though it didn’t look good. But I don’t really care, cause all I did was spend time with you. Thank you for accompanying me that day.",["29des.jpg"]],
+["30 December","Thai tea from youuu","Still sweet, and still not as sweet as you. Thank you for that teaa.",["30des.jpg"]]
+];
+story.innerHTML=S.map(([d,t,x,f])=>`<article class="fade" data-date="${d}">
+<div class="strip">${(f.length?f:[""]).map(n=>`<div class="ph">${n?`<img src="${n}" alt="${t}" onerror="this.outerHTML='<span>taruh foto<br>${n}</span>'">`:'<span>no photo yet ♡</span>'}</div>`).join("")}</div>
+<h2>${t}</h2><p>${x}</p></article>`).join("");
+const seen=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("on")),{threshold:.1});
+const now=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)date.textContent=e.target.dataset.date}),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("article").forEach(a=>seen.observe(a));
+document.querySelectorAll("[data-date]").forEach(a=>now.observe(a));
+</script>
+</body>
+</html>
